@@ -2,6 +2,13 @@
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.0.
 
+
+###
+>- ng new mfe-ventas --prefix mfe-ventas --style css --routing
+>- cd mfe-ventas
+>- ng add @angular-architects/native-federation --project mfe-ventas --port 4201 --type remote
+
+
 ## Development server
 
 To start a local development server, run:
