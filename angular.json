@@ -43,6 +43,10 @@
 				"esbuild": {
 					"builder": "@angular/build:application",
 					"options": {
+						"outputPath": {
+							"base": "dist/mfe-ventas",
+							"browser": ""
+						},
 						"browser": "src/main.ts",
 						"tsConfig": "tsconfig.app.json",
 						"assets": [
