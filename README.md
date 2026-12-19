@@ -2,6 +2,14 @@
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.0.
 
+### agregado para que funcione
+>- "esbuild": {
+					"builder": "@angular/build:application",
+					"options": {
+						"outputPath": {
+							"base": "dist/mfe-ventas",
+							"browser": ""
+						},
 
 ###
 >- ng new mfe-ventas --prefix mfe-ventas --style css --routing
