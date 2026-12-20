@@ -1,0 +1,90 @@
+:host {
+  display: block;
+  color: #172033;
+}
+
+.emisiones-page {
+  display: grid;
+  gap: 1rem;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.page-header {
+  margin-bottom: 0.5rem;
+}
+
+.page-header h1 {
+  margin: 0.25rem 0;
+}
+
+.eyebrow {
+  margin: 0;
+  color: #4f46e5;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.demo-card {
+  padding: 1.25rem;
+  border: 1px solid #dbe1ea;
+  border-radius: 0.75rem;
+  background: #fff;
+  box-shadow: 0 2px 8px rgb(23 32 51 / 5%);
+}
+
+.demo-card h2 {
+  margin-top: 0;
+  font-size: 1.2rem;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 1rem 0;
+}
+
+input {
+  min-width: 220px;
+  max-width: 100%;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #aeb8c7;
+  border-radius: 0.4rem;
+  font: inherit;
+}
+
+.button {
+  padding: 0.6rem 0.85rem;
+  border: 0;
+  border-radius: 0.4rem;
+  background: #4f46e5;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+}
+
+.button:hover {
+  background: #3730a3;
+}
+
+.button-secondary {
+  background: #334155;
+}
+
+.button-secondary:hover {
+  background: #1e293b;
+}
+
+.result {
+  margin-bottom: 0;
+  overflow-wrap: anywhere;
+}
+
+.results-list {
+  padding-left: 1.5rem;
+}

@@ -22,4 +22,5 @@ export const routes: Routes = [
   { path: 'signals' , component: Signals},
   { path: 'parents' , component: ParentComponent},
   {path: 'google' , component: GeocercaGoogleComponent},
+  {path:'emisiones', loadComponent: () => import('./views/emisiones/emisiones.component').then(m => m.EmisionesComponent) }
 ];

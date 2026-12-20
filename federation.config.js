@@ -5,7 +5,8 @@ module.exports = withNativeFederation({
 
   exposes: {
     './Component': './src/app/app.ts',
-    './GeocercaGoogleComponent': './src/app/views/geocerca-google/geocerca-google.component',
+    './EmisionesComponent':'./src/app/views/emisiones/emisiones.component.ts',
+    './GeocercaGoogleComponent': './src/app/views/geocerca-google/geocerca-google.component.ts',
     './RemotoComponent': './src/app/views/remoto/remoto.component.ts',
     './ViejaComponent': './src/app/views/vieja/vieja.component.ts',
     './ServicioPrueba': './src/app/shared/services/servicio-prueba.ts',

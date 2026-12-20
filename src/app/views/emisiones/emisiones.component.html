@@ -1,0 +1,90 @@
+<main class="emisiones-page">
+  <header class="page-header">
+    <p class="eyebrow">Angular + RxJS</p>
+    <h1>Ejemplos de emisiones</h1>
+    <p>Interactúa con cada sección y observa cómo se comunican y procesan los datos.</p>
+  </header>
+
+  <section class="demo-card">
+    <h2>1. EventEmitter entre componentes</h2>
+    <p>El componente hijo emite un evento y este componente padre lo recibe.</p>
+    <app-emisiones-emitter-demo
+      (notification)="onEmitterNotification($event)"
+    ></app-emisiones-emitter-demo>
+    <p class="result"><strong>Mensaje recibido:</strong> {{ emitterMessage() }}</p>
+  </section>
+
+  <section class="demo-card">
+    <h2>2. Servicio compartido, RxJS y signals</h2>
+    <p>
+      El servicio comparte un <code>BehaviorSubject</code> (estado actual) y un
+      <code>Subject</code> (notificaciones). <code>toSignal</code> permite leer ambos desde
+      la plantilla.
+    </p>
+    <div class="controls">
+      <label for="shared-value">Nuevo valor compartido</label>
+      <input #sharedInput id="shared-value" value="Actualizado desde Emisiones" />
+      <button
+        type="button"
+        class="button"
+        (click)="updateSharedValue(sharedInput.value)"
+      >
+        Actualizar servicio
+      </button>
+    </div>
+    <p class="result"><strong>BehaviorSubject → signal:</strong> {{ sharedValue() }}</p>
+    <p class="result"><strong>Subject → signal:</strong> {{ lastNotification() }}</p>
+  </section>
+
+  <section class="demo-card">
+    <h2>3. switchMap y async pipe</h2>
+    <p>
+      Cada término nuevo cancela la búsqueda anterior. El <code>async</code> pipe se suscribe y
+      libera la suscripción automáticamente.
+    </p>
+    <label for="search-term">Buscar</label>
+    <input
+      #searchInput
+      id="search-term"
+      type="search"
+      placeholder="Escribe para iniciar una búsqueda"
+      (input)="search(searchInput.value)"
+    />
+    <p class="result"><strong>Respuesta:</strong> {{ searchResults$ | async }}</p>
+  </section>
+
+  <section class="demo-card">
+    <h2>4. mergeMap</h2>
+    <p>Inicia varias solicitudes: se ejecutan en paralelo y pueden terminar en distinto orden.</p>
+    <button type="button" class="button" (click)="startMergeRequest()">
+      Iniciar solicitud paralela
+    </button>
+    <ol class="results-list">
+      @for (result of (mergeResults$ | async) ?? []; track $index) {
+        <li>{{ result }}</li>
+      }
+    </ol>
+  </section>
+
+  <section class="demo-card">
+    <h2>5. concatMap</h2>
+    <p>Encola cada solicitud y la procesa en orden, esperando a que termine la anterior.</p>
+    <button type="button" class="button" (click)="startConcatRequest()">
+      Encolar solicitud
+    </button>
+    <ol class="results-list">
+      @for (result of (concatResults$ | async) ?? []; track $index) {
+        <li>{{ result }}</li>
+      }
+    </ol>
+  </section>
+
+  <section class="demo-card">
+    <h2>6. Limpieza de suscripciones</h2>
+    <p>Ambos contadores se detienen al destruir este componente.</p>
+    <p class="result"><strong>takeUntil:</strong> {{ takeUntilCounter() }} s</p>
+    <p class="result">
+      <strong>takeUntilDestroyed:</strong> {{ takeUntilDestroyedCounter() }} s
+    </p>
+  </section>
+</main>
