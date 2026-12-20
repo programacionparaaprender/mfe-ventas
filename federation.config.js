@@ -3,10 +3,16 @@ const { withNativeFederation, shareAll } = require('@angular-architects/native-f
 module.exports = withNativeFederation({
   name: 'mfe-ventas',
 
-
-
   exposes: {
     './Component': './src/app/app.ts',
+    './RemotoComponent': './src/app/views/remoto/remoto.component.ts',
+    './ViejaComponent': './src/app/views/vieja/vieja.component.ts',
+    './ServicioPrueba': './src/app/shared/services/servicio-prueba.ts',
+    './MyComponentComponent': './src/app/views/my-component/my-component.component.ts',
+    './ListUserComponent': './src/app/views/users/list-users/list-users.component.ts',
+    './UsersComponent': './src/app/views/users/users/users/users.component.ts',
+    './Signals': './src/app/views/signals/signals.ts',
+    './ParentComponent': './src/app/views/parent/parent.component.ts',
   },
 
   shared: {
