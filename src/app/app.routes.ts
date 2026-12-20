@@ -8,6 +8,7 @@ import { ListUserComponent } from './views/users/list-users/list-users.component
 import { UsersComponent } from './views/users/users/users/users.component';
 import { Signals } from './views/signals/signals';
 import { ParentComponent } from './views/parent/parent.component';
+import { GeocercaGoogleComponent } from './views/geocerca-google/geocerca-google.component';
 
 export const routes: Routes = [
     { path: '',  redirectTo: '/masteraspnet', pathMatch: 'full' },
@@ -20,4 +21,5 @@ export const routes: Routes = [
   { path: 'users' , component: UsersComponent},
   { path: 'signals' , component: Signals},
   { path: 'parents' , component: ParentComponent},
+  {path: 'google' , component: GeocercaGoogleComponent},
 ];
