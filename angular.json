@@ -59,7 +59,8 @@
 							"src/styles.css"
 						],
 						"polyfills": [
-							"es-module-shims"
+							"es-module-shims",
+							"zone.js"
 						]
 					},
 					"configurations": {
