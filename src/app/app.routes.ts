@@ -9,9 +9,18 @@ import { UsersComponent } from './views/users/users/users/users.component';
 import { Signals } from './views/signals/signals';
 import { ParentComponent } from './views/parent/parent.component';
 import { GeocercaGoogleComponent } from './views/geocerca-google/geocerca-google.component';
-
+import { CotizadorVidaComponent } from './views/cotizador-vida/cotizador-vida.component';
+import { ListQuotesComponent } from './views/sales/list-quotes/list-quotes.component';
 export const routes: Routes = [
     { path: '',  redirectTo: '/masteraspnet', pathMatch: 'full' },
+    {
+        path: 'quotes',
+        component: ListQuotesComponent,
+      },
+    {
+        path: 'tronweb-vida',
+        component: CotizadorVidaComponent,
+      },
   {path: 'masteraspnet' , component: RemotoComponent},
   {path: 'remoto' , component: RemotoComponent},
   {path: 'vieja' , component: ViejaComponent},

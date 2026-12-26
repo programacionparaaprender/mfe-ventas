@@ -1,0 +1,233 @@
+<div class="container mt-4" *ngIf="!loading">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Cotizaciones</h2>
+    <button type="button" class="btn btn-primary" (click)="openNewModal()">
+      Nueva Cotización
+    </button>
+  </div>
+
+  <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+  <div class="modal d-block" tabindex="-1" *ngIf="showModal"
+       style="background-color: rgba(0,0,0,0.5)">
+    <div class="modal-dialog modal-xl">
+      <div class="modal-content text-bg-dark">
+        <div class="modal-header">
+          <h5 class="modal-title">
+            {{ isViewOnly ? 'Detalles de Cotización' : (editingId ? 'Editar Cotización' : 'Nueva Cotización') }}
+          </h5>
+          <button type="button" class="btn-close btn-close-white" (click)="closeModal()"></button>
+        </div>
+
+        <div class="modal-body">
+          <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+          <div class="row mb-3">
+            <div class="col-md-5">
+              <label for="customer-select" class="form-label">Cliente</label>
+              <select id="customer-select" class="form-select"
+                      [(ngModel)]="formData.customerId"
+                      [disabled]="isViewOnly" required>
+                <option value="" disabled>Seleccione un cliente...</option>
+                <option *ngFor="let customer of customers" [value]="customer.id">
+                  {{ customer.name }}
+                </option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label for="employee-select" class="form-label">Vendedor</label>
+              <select id="employee-select" class="form-select"
+                      [(ngModel)]="formData.employeeId"
+                      [disabled]="isViewOnly" required>
+                <option value="" disabled>Seleccione un vendedor...</option>
+                <option *ngFor="let employee of employees" [value]="employee.id">
+                  {{ employee.name }} {{ employee.lastname }}
+                </option>
+              </select>
+            </div>
+            <div class="col-md-3">
+              <label for="status-select" class="form-label">Estado</label>
+              <select id="status-select" class="form-select"
+                      [(ngModel)]="formData.status"
+                      [disabled]="isViewOnly">
+                <option>Borrador</option>
+                <option>Enviada</option>
+                <option>Aceptada</option>
+                <option>Rechazada</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="card card-body bg-dark border-secondary mb-3" *ngIf="!isViewOnly">
+            <label for="product-select" class="form-label">Añadir Productos</label>
+            <div class="input-group">
+              <select id="product-select" class="form-select" #productSelect>
+                <option value="" disabled selected>Seleccione un producto...</option>
+                <option *ngFor="let product of products" [value]="product.id">
+                  {{ product.name }}
+                </option>
+              </select>
+              <button type="button" class="btn btn-outline-primary"
+                      (click)="addProduct(productSelect.value)">
+                Añadir
+              </button>
+            </div>
+          </div>
+
+          <div class="table-responsive mb-3">
+            <table class="table table-dark table-bordered">
+              <thead>
+                <tr>
+                  <th>Producto</th>
+                  <th style="width: 120px">Cantidad</th>
+                  <th style="width: 150px">Precio Unit.</th>
+                  <th style="width: 150px">Subtotal</th>
+                  <th style="width: 50px"></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let item of formData.details">
+                  <td>{{ item.productName }}</td>
+                  <td>
+                    <input type="number" class="form-control form-control-sm"
+                           [value]="item.quantity"
+                           (input)="updateQuantity(item.productId, $any($event.target).value)"
+                           min="1" [disabled]="isViewOnly">
+                  </td>
+                  <td>S/{{ item.unitPrice.toFixed(2) }}</td>
+                  <td>S/{{ item.subtotal.toFixed(2) }}</td>
+                  <td class="text-center">
+                    <button type="button" class="btn btn-sm btn-outline-danger"
+                            *ngIf="!isViewOnly"
+                            (click)="removeProduct(item.productId)">X</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="text-end fs-4 fw-bold mb-3">Total: S/{{ total.toFixed(2) }}</div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" (click)="closeModal()">Cancelar</button>
+            <button type="button" class="btn btn-primary"
+                    *ngIf="!isViewOnly"
+                    [disabled]="isSubmitting"
+                    (click)="saveQuote()">
+              {{ isSubmitting ? 'Guardando...' : 'Guardar Cotización' }}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <div class="input-group" style="max-width: 400px">
+        <span class="input-group-text">&#128269;</span>
+        <input type="text" class="form-control"
+               placeholder="Buscar por cliente o vendedor..."
+               [(ngModel)]="search"
+               (ngModelChange)="onSearchChange()">
+      </div>
+      <div class="d-flex align-items-center">
+        <span class="me-2 text-muted">Mostrar:</span>
+        <select class="form-select form-select-sm" style="width: 80px"
+                [(ngModel)]="itemsPerPage"
+                (ngModelChange)="changeItemsPerPage()">
+          <option [ngValue]="5">5</option>
+          <option [ngValue]="10">10</option>
+          <option [ngValue]="20">20</option>
+          <option [ngValue]="50">50</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table table-striped table-hover mb-0">
+        <thead class="table-dark">
+          <tr>
+            <th>Cliente</th>
+            <th>Vendedor</th>
+            <th>Fecha</th>
+            <th>Total</th>
+            <th>Estado</th>
+            <th class="text-end">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let quote of paginatedQuotes">
+            <td>
+              <div class="fw-semibold">{{ quote.customerName }}</div>
+              <small class="text-muted">ID: ...{{ quote.id.slice(-5) }}</small>
+            </td>
+            <td>{{ quote.employeeName || 'N/A' }}</td>
+            <td>{{ quote.date | date:'shortDate' }}</td>
+            <td>S/{{ quote.total.toFixed(2) }}</td>
+            <td>
+              <span class="badge" [ngClass]="statusClass[quote.status] || 'bg-light text-dark'">
+                {{ quote.status }}
+              </span>
+            </td>
+            <td class="text-end">
+              <div class="btn-group" role="group">
+                <button type="button" class="btn btn-info btn-sm"
+                        (click)="viewQuote(quote)" title="Ver cotización">Ver</button>
+                <button type="button" class="btn btn-warning btn-sm"
+                        (click)="editQuote(quote)"
+                        [disabled]="quote.status === 'Facturada'"
+                        title="Editar cotización">Editar</button>
+                <button type="button" class="btn btn-danger btn-sm"
+                        (click)="deleteQuote(quote.id)"
+                        [disabled]="deletingId === quote.id"
+                        title="Eliminar cotización">
+                  {{ deletingId === quote.id ? '...' : 'Eliminar' }}
+                </button>
+              </div>
+            </td>
+          </tr>
+          <tr *ngIf="paginatedQuotes.length === 0">
+            <td colspan="6" class="text-center p-4 text-muted">
+              No se encontraron cotizaciones.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card-footer d-flex justify-content-between align-items-center"
+         *ngIf="filteredQuotes.length > 0">
+      <span class="text-muted">
+        Mostrando {{ indexOfFirstItem + 1 }} -
+        {{ indexOfFirstItem + paginatedQuotes.length }} de
+        {{ filteredQuotes.length }} cotizaciones
+      </span>
+      <nav aria-label="Navegación de tabla">
+        <ul class="pagination pagination-sm mb-0">
+          <li class="page-item" [class.disabled]="currentPage === 1">
+            <button class="page-link" (click)="changePage(currentPage - 1)">
+              &#8249;
+            </button>
+          </li>
+          <li class="page-item" *ngFor="let page of pageNumbers"
+              [class.active]="currentPage === page">
+            <button class="page-link" (click)="changePage(page)">{{ page }}</button>
+          </li>
+          <li class="page-item" [class.disabled]="currentPage === totalPages">
+            <button class="page-link" (click)="changePage(currentPage + 1)">
+              &#8250;
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</div>
+
+<div class="d-flex justify-content-center align-items-center"
+     style="height: 200px" *ngIf="loading">
+  <div class="spinner-border text-primary" role="status">
+    <span class="visually-hidden">Cargando...</span>
+  </div>
+</div>

@@ -41,4 +41,21 @@ describe('EmisionesComponent', () => {
       'EventEmitter: ¡Hola desde el componente hijo!',
     );
   });
+
+  it('should combine the latest values from both inputs', () => {
+    const nameInput: HTMLInputElement = fixture.nativeElement.querySelector('#combine-name');
+    const statusInput: HTMLInputElement = fixture.nativeElement.querySelector('#combine-status');
+
+    expect(fixture.nativeElement.textContent).toContain('Ana está Disponible');
+
+    nameInput.value = 'Luis';
+    nameInput.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toContain('Luis está Disponible');
+
+    statusInput.value = 'Ocupado';
+    statusInput.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toContain('Luis está Ocupado');
+  });
 });

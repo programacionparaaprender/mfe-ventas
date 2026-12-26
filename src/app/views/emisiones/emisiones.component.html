@@ -80,7 +80,50 @@
   </section>
 
   <section class="demo-card">
-    <h2>6. Limpieza de suscripciones</h2>
+    <h2>6. combineLatest</h2>
+    <p>
+      Combina las emisiones más recientes de dos fuentes. Al cambiar cualquiera de los campos,
+      se actualiza el resultado con ambos valores.
+    </p>
+    <div class="controls">
+      <label for="combine-name">Nombre</label>
+      <input
+        #combineNameInput
+        id="combine-name"
+        value="Ana"
+        (input)="updateCombineLatestName(combineNameInput.value)"
+      />
+      <label for="combine-status">Estado</label>
+      <input
+        #combineStatusInput
+        id="combine-status"
+        value="Disponible"
+        (input)="updateCombineLatestStatus(combineStatusInput.value)"
+      />
+    </div>
+    <p class="result">
+      <strong>Últimos valores combinados:</strong> {{ combineLatestResult$ | async }}
+    </p>
+  </section>
+
+  <section class="demo-card">
+    <h2>7. exhaustMap</h2>
+    <p>
+      Inicia una solicitud que tarda 2 segundos. Si haces clic de nuevo mientras está activa,
+      <code>exhaustMap</code> ignora esos intentos y solo acepta otro al terminar.
+    </p>
+    <button type="button" class="button" (click)="startExhaustRequest()">
+      Enviar solicitud
+    </button>
+    <ol class="results-list">
+      @for (result of (exhaustResults$ | async) ?? []; track $index) {
+        <li>{{ result }}</li>
+      }
+    </ol>
+  </section>
+
+  <section class="demo-card">
+    <h2>8. Limpieza de suscripciones</h2>
     <p>Ambos contadores se detienen al destruir este componente.</p>
     <p class="result"><strong>takeUntil:</strong> {{ takeUntilCounter() }} s</p>
     <p class="result">

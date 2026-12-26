@@ -1,10 +1,11 @@
 import { CommonModule } from '@angular/common';
 import { Component, DestroyRef, OnDestroy, Signal, signal } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
-import { Observable, Subject, interval, of, timer } from 'rxjs';
+import { combineLatest, Observable, Subject, interval, of, timer } from 'rxjs';
 import {
   concatMap,
   distinctUntilChanged,
+  exhaustMap,
   map,
   mergeMap,
   scan,
@@ -32,13 +33,19 @@ export class EmisionesComponent implements OnDestroy {
   readonly searchResults$: Observable<string>;
   readonly mergeResults$: Observable<string[]>;
   readonly concatResults$: Observable<string[]>;
+  readonly combineLatestResult$: Observable<string>;
+  readonly exhaustResults$: Observable<string[]>;
 
   private readonly destroy$ = new Subject<void>();
   private readonly searchTerms = new Subject<string>();
   private readonly mergeRequests = new Subject<number>();
   private readonly concatRequests = new Subject<number>();
+  private readonly exhaustRequests = new Subject<number>();
+  private readonly combineLatestName = new Subject<string>();
+  private readonly combineLatestStatus = new Subject<string>();
   private mergeRequestCount = 0;
   private concatRequestCount = 0;
+  private exhaustRequestCount = 0;
 
   constructor(
     private readonly emissionsService: EmisionesService,
@@ -81,6 +88,19 @@ export class EmisionesComponent implements OnDestroy {
       startWith([] as string[]),
     );
 
+    this.exhaustResults$ = this.exhaustRequests.pipe(
+      exhaustMap((requestId) =>
+        timer(2000).pipe(map(() => `Solicitud ${requestId} completada`)),
+      ),
+      scan((results, result) => [...results, result], [] as string[]),
+      startWith([] as string[]),
+    );
+
+    this.combineLatestResult$ = combineLatest([
+      this.combineLatestName.pipe(startWith('Ana')),
+      this.combineLatestStatus.pipe(startWith('Disponible')),
+    ]).pipe(map(([name, status]) => `${name} está ${status}`));
+
     interval(1000)
       .pipe(takeUntil(this.destroy$))
       .subscribe(() => this.takeUntilCounter.update((count) => count + 1));
@@ -109,6 +129,18 @@ export class EmisionesComponent implements OnDestroy {
 
   startConcatRequest(): void {
     this.concatRequests.next(++this.concatRequestCount);
+  }
+
+  startExhaustRequest(): void {
+    this.exhaustRequests.next(++this.exhaustRequestCount);
+  }
+
+  updateCombineLatestName(name: string): void {
+    this.combineLatestName.next(name);
+  }
+
+  updateCombineLatestStatus(status: string): void {
+    this.combineLatestStatus.next(status);
   }
 
   ngOnDestroy(): void {
