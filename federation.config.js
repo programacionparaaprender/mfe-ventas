@@ -5,6 +5,8 @@ module.exports = withNativeFederation({
 
   exposes: {
     './Component': './src/app/app.ts',
+    './ListQuotesComponent':'./src/app/views/sales/list-quotes/list-quotes.component.ts',
+    './CotizadorVidaComponent':'./src/app/views/cotizador-vida/cotizador-vida.component.ts',
     './EmisionesComponent':'./src/app/views/emisiones/emisiones.component.ts',
     './GeocercaGoogleComponent': './src/app/views/geocerca-google/geocerca-google.component.ts',
     './RemotoComponent': './src/app/views/remoto/remoto.component.ts',
