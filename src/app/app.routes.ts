@@ -12,11 +12,12 @@ import { GeocercaGoogleComponent } from './views/geocerca-google/geocerca-google
 import { CotizadorVidaComponent } from './views/cotizador-vida/cotizador-vida.component';
 import { ListQuotesComponent } from './views/sales/list-quotes/list-quotes.component';
 export const routes: Routes = [
+  {path: 'transferencia-apx', loadComponent: () => import('./views/transferencia-apx/transferencia-apx.component').then(m => m.TransferenciaApxComponent)},
     { path: '',  redirectTo: '/masteraspnet', pathMatch: 'full' },
-    {
+ /*    {
         path: 'quotes',
         component: ListQuotesComponent,
-      },
+      }, */
     {
         path: 'tronweb-vida',
         component: CotizadorVidaComponent,

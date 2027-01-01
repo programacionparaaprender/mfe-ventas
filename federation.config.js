@@ -5,6 +5,7 @@ module.exports = withNativeFederation({
 
   exposes: {
     './Component': './src/app/app.ts',
+    './TransferenciaApxComponent':'./src/app/views/transferencia-apx/transferencia-apx.component.ts',
     './ListQuotesComponent':'./src/app/views/sales/list-quotes/list-quotes.component.ts',
     './CotizadorVidaComponent':'./src/app/views/cotizador-vida/cotizador-vida.component.ts',
     './EmisionesComponent':'./src/app/views/emisiones/emisiones.component.ts',
